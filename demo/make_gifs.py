@@ -6,8 +6,8 @@
 
 wavefront : 2-D acoustic wave through a slow anomaly, with Huygens secondary wavelets drawn on the front
 picking   : the picker running over a real STEAD trace (demo/data/stead_example.npz, see extract_example.py)
-discovery : southern-California source-station paths coloured by the coda residual beta_res, the Salton
-            cell, and its pre-registered 2019-2025 out-of-sample replication
+discovery : southern-California relief, faults, earthquakes and stations; source-station paths colored by the
+            coda residual beta_res; the Salton cell and its pre-registered 2019-2025 out-of-sample replication
 Runs on CPU in about a minute. Edit the constants at the top of each function to restyle.
 """
 from __future__ import annotations
@@ -206,80 +206,140 @@ def picking(n_frames=110, thr=0.5):
 
 
 # ------------------------------------------------------------------------------------------------ 3. discovery
-def discovery(n_draw=36, hold=24, seed=0):
+CITIES = [("Los Angeles", -118.24, 34.05), ("Riverside", -117.40, 33.95), ("Palm Springs", -116.55, 33.83),
+          ("San Diego", -117.16, 32.72), ("El Centro", -115.56, 32.79), ("Borrego Springs", -116.37, 33.26)]
+FAULT_LABELS = [("San Andreas F.", -116.95, 34.18, -38), ("San Jacinto F.", -116.95, 33.62, -40),
+                ("Elsinore F.", -117.12, 33.28, -42)]
+
+
+def _basemap(xl, yl):
+    """Dark hillshade from SRTM15+ (discovery/data/topo/srtm15plus_socal.nc, NOAA CoastWatch ERDDAP)."""
+    from scipy.io import netcdf_file
+    from matplotlib.colors import LightSource
+    f = netcdf_file(REPO / "discovery/data/topo/srtm15plus_socal.nc", "r", mmap=False)
+    lat, lon, z = f.variables["latitude"][:].copy(), f.variables["longitude"][:].copy(), f.variables["z"][:].astype(float)
+    f.close()
+    lon2 = np.broadcast_to(lon, z.shape)
+    ocean = (z < 0) & (lon2 < -117.05)
+    land = LinearSegmentedColormap.from_list("land", ["#22303F", "#34465A", "#526273", "#7A848E", "#A8ADB2"])
+    sea = LinearSegmentedColormap.from_list("sea", ["#050A16", "#0A1428", "#10213A"])
+    ls = LightSource(azdeg=315, altdeg=35)
+    zl = np.clip(z, -80, 3000)
+    rgb_land = ls.shade(zl, cmap=land, vert_exag=0.10, dx=460, dy=460, blend_mode="overlay", vmin=-80, vmax=3000)
+    rgb_sea = sea(np.clip((z + 2000) / 2000, 0, 1))
+    rgb = np.where(ocean[..., None], rgb_sea, rgb_land)
+    below = (z < 0) & ~ocean                                                   # Salton trough below sea level
+    rgb[below, :3] = rgb[below, :3] * 0.75 + np.array([0.25, 0.20, 0.08]) * 0.25
+    return rgb, (lon[0], lon[-1], lat[0], lat[-1])
+
+
+def discovery(n_intro=10, n_draw=36, hold=24, seed=0):
     sys.path.insert(0, str(REPO / "discovery/figures/src"))
     from common import SALTON, G, GEO, load_lines  # noqa: E402
+    from matplotlib.collections import LineCollection
+    from matplotlib.patches import Rectangle
+    import matplotlib.patheffects as pe
 
     df = pd.read_csv(REPO / "discovery/data/structure_residual_socal/traces_with_structure.csv").dropna(
         subset=["beta_resid"])
     xl, yl = (-118.9, -115.0), (32.45, 34.75)
     df = df[df.path_mid_lon.between(*xl) & df.path_mid_lat.between(*yl)]
-    # draw weak residuals first so the strong ones end on top
     df = df.assign(_o=np.abs(df.beta_resid) + np.random.default_rng(seed).uniform(0, 0.02, len(df)))
-    df = df.sort_values("_o").reset_index(drop=True)
+    df = df.sort_values("_o").reset_index(drop=True)          # weak residuals first, strong ones end on top
     faults = load_lines(GEO / "qfaults_socal.geojson")
-    coast = load_lines(GEO / "ne_110m_land.geojson")
-    oos = pd.read_csv(REPO / "discovery/results/salton_oos_per_station.csv") \
-        if (REPO / "discovery/results/salton_oos_per_station.csv").exists() else None
+    oos_f = REPO / "discovery/results/salton_oos_per_station.csv"
+    oos = pd.read_csv(oos_f) if oos_f.exists() else None
+    halo = [pe.withStroke(linewidth=2.2, foreground="#05080F")]
 
-    fig = plt.figure(figsize=(7.6, 4.2), dpi=100)
-    ax = fig.add_axes([0.01, 0.02, 0.62, 0.96]); axb = fig.add_axes([0.68, 0.16, 0.30, 0.66])
+    fig = plt.figure(figsize=(8.4, 3.95), dpi=100)
+    ax = fig.add_axes([0.005, 0.01, 0.635, 0.98]); axb = fig.add_axes([0.70, 0.17, 0.285, 0.66])
     _dark(fig, [ax, axb])
-    for ln in faults:
-        ax.plot(ln[:, 0], ln[:, 1], color="#334155", lw=0.35)
-    for ln in coast:
-        ax.plot(ln[:, 0], ln[:, 1], color="#475569", lw=0.7)
-    ax.set_xlim(*xl); ax.set_ylim(*yl); ax.set_xticks([]); ax.set_yticks([]); ax.set_aspect("auto")
-    ax.text(0.02, 0.97, f"Coda residual along {len(df):,} earthquake paths", transform=ax.transAxes, color="white", fontsize=10.5,
-            weight="bold", va="top")
-    ax.text(0.02, 0.905, "red: coda decays faster than the same station's other paths", transform=ax.transAxes,
-            color=MUTED, fontsize=7.5, va="top")
-    norm = TwoSlopeNorm(vcenter=0, vmin=-0.12, vmax=0.12)
-    cmap = LinearSegmentedColormap.from_list("b", [FAST, "#1F2937", SLOW])
-    chunks = np.array_split(np.arange(len(df)), n_draw)
-    from matplotlib.collections import LineCollection
-    from matplotlib.patches import Rectangle
-    box = Rectangle((SALTON[0] - G / 2, SALTON[1] - G / 2), G, G, fill=False, ec=GOLD, lw=2.0, alpha=0.0, zorder=6)
-    ax.add_patch(box)
-    lab = ax.text(SALTON[0] + G * 0.7, SALTON[1] - G * 0.9, "Salton cell\n(San Jacinto fault zone)", color=GOLD,
-                  fontsize=8, alpha=0.0, weight="bold", zorder=7)
+    rgb, ext = _basemap(xl, yl)
+    ax.imshow(rgb, extent=ext, origin="lower", interpolation="bilinear", zorder=0)
+    ax.add_collection(LineCollection(faults, colors="#C7D2FE", lw=0.35, alpha=0.35, zorder=1))
+    ax.set_xlim(*xl); ax.set_ylim(*yl); ax.set_xticks([]); ax.set_yticks([])
+    ax.set_aspect(1 / np.cos(np.deg2rad(33.6)))
 
-    # right panel: discovery vs out-of-sample station deltas
+    ev = df.drop_duplicates(["src_lon", "src_lat"])
+    st = df.drop_duplicates("site")
+    ev_sc = ax.scatter(ev.src_lon, ev.src_lat, s=2.0, color="#FDE68A", alpha=0.0, lw=0, zorder=4)
+    st_sc = ax.scatter(st.rcv_lon, st.rcv_lat, s=26, marker="^", color="#F8FAFC", ec="#0F172A", lw=0.5, alpha=0.0,
+                       zorder=5)
+    labels = []
+    for name, lo, la in CITIES:
+        labels.append(ax.plot(lo, la, "o", ms=3.2, color="white", mec="#05080F", mew=0.6, alpha=0, zorder=6)[0])
+        labels.append(ax.text(lo + 0.04, la + 0.03, name, color="white", fontsize=7, alpha=0, zorder=6,
+                              path_effects=halo))
+    for name, lo, la, rot in FAULT_LABELS:
+        labels.append(ax.text(lo, la, name, color="#C7D2FE", fontsize=6.4, style="italic", rotation=rot, alpha=0,
+                              ha="center", zorder=6, path_effects=halo))
+    labels.append(ax.text(-115.83, 33.33, "Salton\nSea", color="#93C5FD", fontsize=6.6, style="italic", alpha=0,
+                          ha="center", zorder=6, path_effects=halo))
+    labels.append(ax.text(-118.55, 32.75, "Pacific\nOcean", color="#64748B", fontsize=7.5, style="italic", alpha=0,
+                          ha="center", zorder=6))
+    # scale bar (50 km) and north arrow
+    km = 1 / (111.32 * np.cos(np.deg2rad(33.6)))
+    sb = [ax.plot([-118.75, -118.75 + 50 * km], [32.55, 32.55], color="white", lw=2.2, alpha=0, zorder=6)[0],
+          ax.text(-118.75 + 25 * km, 32.585, "50 km", color="white", fontsize=7, ha="center", alpha=0, zorder=6,
+                  path_effects=halo),
+          ax.annotate("N", xy=(-115.17, 34.62), xytext=(-115.17, 34.44), color="white", fontsize=8, ha="center",
+                      weight="bold", alpha=0, zorder=6, arrowprops=dict(arrowstyle="-|>", color="white", lw=1.2))]
+    t1 = ax.text(0.015, 0.975, "", transform=ax.transAxes, color="white", fontsize=10.5, weight="bold", va="top",
+                 zorder=8, path_effects=halo)
+    t2 = ax.text(0.015, 0.915, "", transform=ax.transAxes, color="#CBD5E1", fontsize=7.4, va="top", zorder=8,
+                 path_effects=halo)
+
+    norm = TwoSlopeNorm(vcenter=0, vmin=-0.12, vmax=0.12)
+    cmap = LinearSegmentedColormap.from_list("b", [FAST, "#64748B", SLOW])
+    chunks = np.array_split(np.arange(len(df)), n_draw)
+    box = Rectangle((SALTON[0] - G / 2, SALTON[1] - G / 2), G, G, fill=False, ec=GOLD, lw=2.2, alpha=0.0, zorder=9)
+    ax.add_patch(box)
+    lab = ax.text(SALTON[0] - G * 0.7, SALTON[1] + G * 0.15, "Salton cell\nSan Jacinto\nfault zone", color=GOLD,
+                  fontsize=7.8, alpha=0.0, weight="bold", zorder=9, ha="right", va="center", path_effects=halo)
+
     axb.set_title("same-station Δβ, Salton cell", color=INK, fontsize=9)
     axb.axhline(0, color=MUTED, lw=0.6)
     axb.set_xticks([0, 1]); axb.set_xticklabels(["discovery\n(STEAD ≤2018)", "pre-registered\n2019–2025"], fontsize=7.5)
     axb.set_ylim(-0.16, 0.10); axb.set_xlim(-0.6, 1.6)
-    disc_vals, oos_vals = None, None
-    if oos is not None:
-        disc_vals = oos["disc_delta"].dropna().values if "disc_delta" in oos else None
-        oos_vals = oos["oos_delta"].dropna().values if "oos_delta" in oos else None
+    disc_vals = oos["disc_delta"].dropna().values if oos is not None else None
+    oos_vals = oos["oos_delta"].dropna().values if oos is not None else None
     rng = np.random.default_rng(1)
-    scat = []
-    total = n_draw + 2 * hold + 30
+    total = n_intro + n_draw + 2 * hold + 30
 
     def update(k):
-        if k < n_draw:
-            idx = chunks[k]
+        if k < n_intro:                                   # basemap context fades in
+            a = (k + 1) / n_intro
+            for art in labels + sb:
+                art.set_alpha(a)
+            ev_sc.set_alpha(0.4 * a); st_sc.set_alpha(a)
+            t1.set_text("Southern California"); t2.set_text(f"{len(ev):,} earthquakes · {len(st)} stations")
+            return []
+        j = k - n_intro
+        if j < n_draw:                                     # paths sweep in
+            if j == 0:
+                t1.set_text(f"Coda residual along {len(df):,} paths")
+                t2.set_text("red: coda decays faster than the same station's other paths")
+                ev_sc.set_alpha(0.15)
+            idx = chunks[j]
             seg = np.stack([df.loc[idx, ["src_lon", "src_lat"]].values, df.loc[idx, ["rcv_lon", "rcv_lat"]].values], 1)
             b = df.loc[idx, "beta_resid"].values
-            col = cmap(norm(b)); col[:, 3] = np.clip(0.12 + 3.0 * np.abs(b), 0.12, 0.75)
-            lc = LineCollection(seg, colors=col, lw=0.5)
-            ax.add_collection(lc)
-        elif k < n_draw + hold:
-            a = min(1.0, (k - n_draw) / 6)
-            box.set_alpha(a * (0.65 + 0.35 * np.sin((k - n_draw) / 2.0) ** 2)); lab.set_alpha(a)
-        else:
-            box.set_alpha(0.65 + 0.35 * np.sin(k / 2.0) ** 2)
-            j = k - n_draw - hold
-            for xi, vals, col, start in ((0, disc_vals, "#CBD5E1", 0), (1, oos_vals, GOLD, 18)):
-                if vals is None or j != start:
+            col = cmap(norm(b)); col[:, 3] = np.clip(0.04 + 4.0 * np.abs(b), 0.04, 0.85)
+            ax.add_collection(LineCollection(seg, colors=col, lw=0.55, zorder=3))
+        elif j < n_draw + hold:                            # highlight the cell
+            a = min(1.0, (j - n_draw) / 6)
+            box.set_alpha(a * (0.65 + 0.35 * np.sin((j - n_draw) / 2.0) ** 2)); lab.set_alpha(a)
+        else:                                              # discovery vs pre-registered replication
+            box.set_alpha(0.65 + 0.35 * np.sin(j / 2.0) ** 2)
+            i = j - n_draw - hold
+            for xi, vals, colr, start in ((0, disc_vals, "#CBD5E1", 0), (1, oos_vals, GOLD, 18)):
+                if vals is None or i != start:
                     continue
                 jit = rng.uniform(-0.18, 0.18, len(vals))
-                scat.append(axb.scatter(xi + jit, np.clip(vals, -0.155, 0.095), s=12, color=col, alpha=0.85, lw=0))
+                axb.scatter(xi + jit, np.clip(vals, -0.155, 0.095), s=12, color=colr, alpha=0.85, lw=0)
                 med, neg = np.median(vals), int((vals < 0).sum())
-                axb.plot([xi - 0.3, xi + 0.3], [med, med], color=col, lw=2.4)
+                axb.plot([xi - 0.3, xi + 0.3], [med, med], color=colr, lw=2.4)
                 axb.text(xi, 0.088, f"median {med:+.3f}\n{neg}/{len(vals)} negative", ha="center", va="top",
-                         color=col, fontsize=7.2)
+                         color=colr, fontsize=7.2)
         return []
 
     _save(FuncAnimation(fig, update, frames=total, blit=False), "discovery_demo", fps=12)

@@ -72,14 +72,14 @@ The repository has two parts:
 > **Limits, reported with equal weight.**
 > - **Recall:** under identical augmentation, EQTransformer and PhaseNet recover more picks at 0.5 s on ETHZ and OBS, and degrade less at very low SNR.
 > - **Speed:** HuygensNet is 10–40× slower at inference (≈ 900 traces/s, against ≈ 10,500 for EQTransformer and ≈ 33,500 for PhaseNet on one GPU).
-> - **Physics prior:** a free causal kernel matches the Huygens parameterisation on earthquake data. The cross-region robustness comes from the training recipe more than from the prior.
+> - **Physics prior:** a free causal kernel matches the Huygens parameterization on earthquake data. The cross-region robustness comes from the training recipe more than from the prior.
 
 ---
 
 ## Part II · From picks to crustal structure
 
 <div align="center">
-<img src="assets/discovery_demo.gif" width="92%" alt="Source-station paths coloured by coda residual, the Salton cell, and its out-of-sample replication"/>
+<img src="assets/discovery_demo.gif" width="92%" alt="Southern California relief with faults, earthquakes and stations; source-station paths colored by coda residual; the Salton cell and its out-of-sample replication"/>
 </div>
 
 **The idea.** With the frozen picker we measure, for every record, how fast the S coda decays, as a log-energy
@@ -181,13 +181,14 @@ HuygensNet/
 
 ## Data
 
-| Dataset | Used for | Source / licence |
+| Dataset | Used for | Source / license |
 |---|---|---|
 | STEAD | training, in-domain test, discovery sample | Mousavi et al. 2019, CC BY 4.0 |
 | ETHZ, OBS (via SeisBench) | cross-domain tests | SeisBench |
 | 2019 Ridgecrest continuous data, SCSN 2019–2025 waveforms and picks | continuous picking, out-of-sample test | SCEDC / EarthScope FDSN |
 | AEsNet laboratory acoustic emissions | zero-shot transfer | Zenodo 14639594 |
 | Quaternary faults, coastline | maps | USGS (public domain), Natural Earth (public domain) |
+| SRTM15+ relief (15 arc-second) | map background of the discovery animation | Tozer et al. 2019, via NOAA CoastWatch ERDDAP |
 | Berg et al. 2021 V_S, Lin & Jordan 2023 Q | independence tests | IRIS EMC; github.com/yupinlin/SouthernCaliforniaQmodel |
 
 Set `HUYGENSNET_STEAD=/path/to/STEAD` (with `chunk*.csv`, `chunk*.hdf5` and the official `test.npy` split), or place STEAD in `./STEAD`.

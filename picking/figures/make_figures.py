@@ -19,7 +19,6 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
-from matplotlib.patches import FancyArrowPatch, FancyBboxPatch  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO))
@@ -63,49 +62,11 @@ def cross_domain():
 
 
 # ---------------------------------------------------------------------------------------------------- figures
-def box(ax, xy, w, h, text, fc):
-    ax.add_patch(FancyBboxPatch(xy, w, h, boxstyle="round,pad=0.02,rounding_size=0.04", fc=fc, ec="0.3", lw=0.6))
-    ax.text(xy[0] + w / 2, xy[1] + h / 2, text, ha="center", va="center", fontsize=6.5)
-
-
-def arrow(ax, a, b, **kw):
-    ax.add_patch(FancyArrowPatch(a, b, arrowstyle="-|>", mutation_scale=7, lw=0.7, color="0.25", **kw))
-
-
 def fig_arch():
-    phys, cnn, fuse, io = "#f8c58f", "#a9c8ee", "#b9e2b0", "#e3e3e3"
-    fig, ax = plt.subplots(figsize=(7.1, 3.5))
-    ax.set_xlim(0, 10)
-    ax.set_ylim(0, 5)
-    ax.axis("off")
-    box(ax, (0.1, 2.1), 1.3, 0.8, "Input\n6000 × 3 (ENZ)\n60 s @ 100 Hz", io)
-    box(ax, (1.8, 2.0), 1.6, 1.0, "Multi-scale CNN\nencoder\n/1, /4, /8", cnn)
-    box(ax, (3.9, 3.6), 1.9, 1.0, "Shared Huygens–Fresnel\npropagation × 3\n(750 bins, causal 15 s)", phys)
-    box(ax, (6.2, 3.6), 1.7, 1.0, "P / S branch\npropagation × 3\n(per branch)", phys)
-    box(ax, (8.3, 3.6), 1.6, 1.0, "Physics proposal\n$w'$ (wave-field\nhead, upsampled)", phys)
-    box(ax, (3.9, 0.3), 1.9, 1.0, "Skip features\n1500 × 64, 6000 × 8", cnn)
-    box(ax, (6.2, 0.3), 1.7, 1.0, "Coarse→fine fusion\n+ timing CNN\nrefinement $r$", fuse)
-    box(ax, (8.3, 1.9), 1.6, 1.3, "Proposal–refine\nfusion\n$w' + \\sigma(w')\\,R\\tanh(r/R)$\n→ P, S prob.", fuse)
-    box(ax, (3.9, 2.15), 1.9, 0.7, "Medium term $\\rho(t)$\n(attenuation)", phys)
-    box(ax, (6.8, 2.15), 1.1, 0.7, "Detection\nhead", phys)
-    arrow(ax, (1.4, 2.5), (1.8, 2.5))
-    arrow(ax, (3.4, 2.8), (3.9, 4.0))
-    arrow(ax, (3.4, 2.2), (3.9, 0.9))
-    arrow(ax, (3.4, 2.5), (3.9, 2.5))
-    arrow(ax, (4.85, 2.85), (4.85, 3.6))
-    arrow(ax, (5.8, 4.1), (6.2, 4.1))
-    arrow(ax, (7.9, 4.1), (8.3, 4.1))
-    arrow(ax, (5.8, 0.8), (6.2, 0.8))
-    arrow(ax, (6.45, 3.6), (6.45, 1.3))
-    arrow(ax, (5.8, 3.75), (6.8, 2.6))
-    arrow(ax, (9.1, 3.6), (9.1, 3.2))
-    arrow(ax, (7.9, 0.9), (8.6, 1.9))
-    ax.text(5.0, 4.85, "Physics path: decides whether and roughly where a phase is", ha="center", fontsize=7,
-            color="#a0522d")
-    ax.text(5.0, 0.05, "CNN path: sub-second timing only (bounded, gated by the proposal)", ha="center", fontsize=7,
-            color="#1f4e79")
-    fig.savefig(FIG / "arch.pdf")
-    plt.close(fig)
+    """Architecture diagram; drawn by arch_diagram.py (edit wording and colours there)."""
+    sys.path.insert(0, str(FIG))
+    import arch_diagram
+    arch_diagram.main()
 
 
 def kernel_mag(tau, c, gamma, omega, alpha):

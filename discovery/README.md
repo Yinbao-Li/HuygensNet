@@ -47,7 +47,7 @@ python fig3_independence.py  # β_res vs q_c, V_S, Q_S
 python fig4_oos.py           # out-of-sample test; also writes results/salton_oos_per_station.csv
 ```
 
-Colours, fonts and widths live in `figures/src/common.py`. Delete a file in `figures/src/cache/` to recompute it.
+Colors, fonts and widths live in `figures/src/common.py`. Delete a file in `figures/src/cache/` to recompute it.
 
 ## Data provenance
 
@@ -58,3 +58,4 @@ Colours, fonts and widths live in `figures/src/common.py`. Delete a file in `fig
 | `data/shape_labels/socal/` | regional STEAD panel and labels |
 | `data/scedc_post2018/` | 2019–2025 selected pairs, per-trace β_res, station lists |
 | `data/geo/` | USGS Quaternary faults (southern California), Natural Earth coastline |
+| `data/topo/` | SRTM15+ relief subset (−118.9 to −115.0° E, 32.45 to 34.75° N), background of the README animation |
