@@ -1,0 +1,66 @@
+{
+  "n": 5000,
+  "pearson_beta_vs_qc": 0.6382532275007277,
+  "qc_coef_on_beta_resid": [
+    0.07179985202688081,
+    0.529798176407703
+  ],
+  "cells": [
+    {
+      "rank": 2,
+      "name": "Salton / S.SAF\u2013Imperial",
+      "n_cell": 566,
+      "n_ctrl": 4434,
+      "beta_resid_cell": -0.029112983128929452,
+      "beta_resid_ctrl": 0.0005503710180472499,
+      "beta_after_qc_cell": -0.014207830745424053,
+      "beta_after_qc_ctrl": -0.00015747881500180125,
+      "qc_slope_cell": -0.16975278695631935,
+      "qc_slope_ctrl": -0.13902583562041698,
+      "delta_beta": -0.0296633541469767,
+      "delta_beta_after_qc": -0.014050351930422252,
+      "delta_qc": -0.030726951335902364
+    },
+    {
+      "rank": 5,
+      "name": "E. Transverse Ranges",
+      "n_cell": 132,
+      "n_ctrl": 4868,
+      "beta_resid_cell": 0.03618706479760545,
+      "beta_resid_ctrl": -0.0040398601942139,
+      "beta_after_qc_cell": 0.016630598190473567,
+      "beta_after_qc_ctrl": -0.0020734789908999907,
+      "qc_slope_cell": -0.1200415589288471,
+      "qc_slope_ctrl": -0.1424585922354068,
+      "delta_beta": 0.04022692499181935,
+      "delta_beta_after_qc": 0.018704077181373558,
+      "delta_qc": 0.022417033306559697
+    }
+  ],
+  "within_qc_shape_split": [
+    {
+      "qc_bin": "fastQ",
+      "n_mp": 1167,
+      "n_sc": 13,
+      "beta_mp": -0.0484312806665488,
+      "beta_sc": 0.069714401975655,
+      "delta": 0.11814568264220379
+    },
+    {
+      "qc_bin": "midQ",
+      "n_mp": 1248,
+      "n_sc": 72,
+      "beta_mp": -0.00494096902213435,
+      "beta_sc": 0.0338516915281621,
+      "delta": 0.038792660550296454
+    },
+    {
+      "qc_bin": "slowQ",
+      "n_mp": 1141,
+      "n_sc": 280,
+      "beta_mp": 0.0367995120940224,
+      "beta_sc": 0.0522772970204467,
+      "delta": 0.0154777849264243
+    }
+  ]
+}

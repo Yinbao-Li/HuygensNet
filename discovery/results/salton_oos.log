@@ -1,0 +1,80 @@
+traces analysed: 9508 at 48 stations; years 2019-2025
+
+== PRIMARY (Salton cell, frozen coefficients) ==
+{
+ "n_st": 45,
+ "med": -0.013294454585285411,
+ "n_neg": 35,
+ "n_pos": 10,
+ "p2": 0.00024708778460080794,
+ "p1_neg": 0.00012354389230040397,
+ "p1_pos": 0.9999671266837709,
+ "n_tr_in": 4673
+}
+    site  n_in  n_ctrl   delta
+  CI.ERR    15      59 -0.0751
+  CI.CRR    12     124 -0.0687
+  CI.EML     3     116 -0.0579
+  CI.BOM    23      78 -0.0523
+ AZ.LVA2   196     140 -0.0450
+ CI.NSS2    18      30 -0.0397
+  CI.JEM   166     117 -0.0374
+  CI.SLB    88      84 -0.0362
+  CI.SLR    19     102 -0.0350
+  CI.MGE    33      56 -0.0286
+  AZ.SND   174     122 -0.0278
+  CI.CTW    97     100 -0.0268
+  AZ.FRD   191     136 -0.0259
+  CI.TOR   155     118 -0.0253
+  CI.BOR   181      94 -0.0250
+  AZ.BZN   182     130 -0.0250
+ PB.B086   139      98 -0.0247
+ PB.B082   163     140 -0.0233
+  CI.DPP     4     131 -0.0215
+  CI.PLM   157     101 -0.0211
+AZ.MONP2     5      63 -0.0197
+ PB.B093    94      73 -0.0186
+  AZ.KNW   183     140 -0.0133
+ PB.B087   116      89 -0.0129
+  CI.KYV    58     132 -0.0126
+  CI.WWC    96     119 -0.0120
+  CI.MTG   187     140 -0.0118
+  CI.PSD    55      64 -0.0117
+  CI.SAL    31      39 -0.0114
+ PB.B084   188     139 -0.0100
+  AZ.PFO   167     125 -0.0099
+  CI.DNR   159     112 -0.0063
+  CI.PMD   183     134 -0.0051
+  AZ.CRY   180     131 -0.0016
+  CI.CTC    61      56 -0.0006
+  CI.SLH   140     106  0.0047
+ CI.HMT2    50     128  0.0049
+  AZ.RDM    75      76  0.0148
+ CI.PALA    41     120  0.0159
+  AZ.TRO    93      77  0.0164
+ PB.B081   171     134  0.0206
+  CI.DGR    61     146  0.0316
+ CI.POB2   185     138  0.0323
+  CI.DEV     3      48  0.0384
+  CI.IDO    75      86  0.0449
+VERDICT: SIGN REPLICATED, MAGNITUDE NOT
+
+== (a) path-only (source outside cell) ==
+{"n_st": 45, "med": -0.012560286927604695, "n_neg": 33, "n_pos": 12, "p2": 0.002458900322096724, "p1_neg": 0.001229450161048362, "p1_pos": 0.9995879588202001, "n_tr_in": 3783}
+
+== (b) refit structure model on new data ==
+{"n_st": 45, "med": -0.018572113142363865, "n_neg": 36, "n_pos": 9, "p2": 6.57466324582856e-05, "p1_neg": 3.28733162291428e-05, "p1_pos": 0.9999923129549018, "n_tr_in": 4673}
+
+== (c) 2019-2021 ==
+{"n_st": 43, "med": -0.01673806993281518, "n_neg": 33, "n_pos": 10, "p2": 0.0006061066312668117, "p1_neg": 0.0003030533156334059, "p1_pos": 0.9999149224126995, "n_tr_in": 2122}
+
+== (c) 2022-2025 ==
+{"n_st": 43, "med": -0.01395274217446111, "n_neg": 32, "n_pos": 11, "p2": 0.001913961001264397, "p1_neg": 0.0009569805006321985, "p1_pos": 0.9996969466843666, "n_tr_in": 2549}
+
+== (d) E. Transverse Ranges cell (predicted positive) ==
+{"n_st": 20, "med": 0.029790388977814202, "n_neg": 4, "n_pos": 16, "p2": 0.01181793212890625, "p1_neg": 0.9987115859985352, "p1_pos": 0.005908966064453125, "n_tr_in": 115}
+
+== (f) calibration: beta_resid distribution new vs STEAD ==
+STEAD coda_slope-based cpr: median -0.0011 IQR 0.0824
+new cpr: median -0.0042 IQR 0.0823
+shape mix new: {'multipath': 0.691, 'standard': 0.149, 'slow_coda': 0.085, 'impulsive_fastQ': 0.053, 'emergent': 0.022}

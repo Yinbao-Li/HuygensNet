@@ -1,0 +1,28 @@
+{
+  "region": "socal",
+  "n_kept": 11952,
+  "n_fixed": 11842,
+  "shape_counts": {
+    "multipath": 7146,
+    "standard": 2342,
+    "impulsive_fastQ": 944,
+    "emergent": 849,
+    "slow_coda": 671
+  },
+  "year_range": [
+    1984,
+    2018
+  ],
+  "thresholds": {
+    "peak_thr": 1.0,
+    "coda_fast": -0.198,
+    "coda_slow": -0.113,
+    "onset_hi": 0.877,
+    "onset_lo": 0.733
+  },
+  "beta_reg_coef_logd_intercept": [
+    0.13545637736130764,
+    -0.3860473633643522
+  ],
+  "elapsed_sec": 102.0
+}

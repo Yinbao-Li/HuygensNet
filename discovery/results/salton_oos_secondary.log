@@ -1,0 +1,3 @@
+(e) scan null on post-2018 data: testable cells 18; passing loose rule real 12, null mean 7.74, 95th 10, P(null>=real)=0.000
+NOTE: post-2018 sample is targeted at Salton-cell stations, so the scan covers mainly that network geometry.
+[exploratory] original STEAD Salton stations (20), present post-2018: 19; median delta -0.0186; 17/19 negative, sign p=0.0007

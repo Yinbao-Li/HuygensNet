@@ -1,0 +1,33 @@
+{
+  "n": 8294,
+  "pearson_beta_vs_log_vs30": -0.07601721516362141,
+  "coef": [
+    0.06995912151678955,
+    -0.025405700971308284
+  ],
+  "cells": [
+    {
+      "rank": 2,
+      "name": "Salton / S.SAF\u2013Imperial",
+      "n_cell": 566,
+      "vs30_cell": 760.0,
+      "vs30_ctrl": 639.7909654219986,
+      "elev_cell": 879.4999999996287,
+      "elev_ctrl": 1070.9999999998422,
+      "delta_beta": -0.030209237070951953,
+      "delta_beta_after_vs30": -0.028060002124127518
+    },
+    {
+      "rank": 5,
+      "name": "E. Transverse Ranges",
+      "n_cell": 132,
+      "vs30_cell": 360.2422758582326,
+      "vs30_ctrl": 662.6728369766538,
+      "elev_cell": 107.00000000000563,
+      "elev_ctrl": 1065.5000000000323,
+      "delta_beta": 0.03778685463713885,
+      "delta_beta_after_vs30": 0.03623717941557876
+    }
+  ],
+  "note": "Vs30 is Wald & Allen 2007 active-tectonic slope proxy at path midpoint from SRTM1; station FE already removed site Vs30."
+}

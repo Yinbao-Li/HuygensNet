@@ -1,0 +1,7 @@
+#Network | Station | Location | Channel | Latitude | Longitude | Elevation | Depth | Azimuth | Dip | SensorDescription | Scale | ScaleFreq | ScaleUnits | SampleRate | StartTime | EndTime
+LB|DAC||HHE|36.277|-117.5937|1813.0|0.0|90.0|0.0|Nanometrics Trillium 120 Sec Response/Reftek 130S|4.39548E8|0.7|m/s|250.0|2016-04-15T17:17:17.0000|2019-09-27T23:59:59.0000
+LB|DAC||HHE|36.277|-117.5937|1813.0|0.0|90.0|0.0|Nanometrics Trillium 120 Sec Response/Reftek 130S|4.39144E8|0.4|m/s|100.0|2024-10-16T00:00:00.0000|
+LB|DAC||HHN|36.277|-117.5937|1813.0|0.0|0.0|0.0|Nanometrics Trillium 120 Sec Response/Reftek 130S|4.39548E8|0.7|m/s|250.0|2016-04-15T17:17:17.0000|2019-09-27T23:59:59.0000
+LB|DAC||HHN|36.277|-117.5937|1813.0|0.0|0.0|0.0|Nanometrics Trillium 120 Sec Response/Reftek 130S|4.39144E8|0.4|m/s|100.0|2024-10-16T00:00:00.0000|
+LB|DAC||HHZ|36.277|-117.5937|1813.0|0.0|0.0|-90.0|Nanometrics Trillium 120 Sec Response/Reftek 130S|4.39548E8|0.7|m/s|250.0|2016-04-15T17:17:17.0000|2019-09-27T23:59:59.0000
+LB|DAC||HHZ|36.277|-117.5937|1813.0|0.0|0.0|-90.0|Nanometrics Trillium 120 Sec Response/Reftek 130S|4.39144E8|0.4|m/s|100.0|2024-10-16T00:00:00.0000|

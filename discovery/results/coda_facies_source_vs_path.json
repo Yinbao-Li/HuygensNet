@@ -1,0 +1,107 @@
+[
+ {
+  "cell": "Salton #2",
+  "group": "PATH_ONLY",
+  "n_traces": 226,
+  "n_st": 16,
+  "site_delta_med": -0.028850652826877397,
+  "agree": 14,
+  "sign_p": 0.004180908203125
+ },
+ {
+  "cell": "Salton #2",
+  "group": "SRC_ONLY",
+  "n_traces": 81,
+  "n_st": 19,
+  "site_delta_med": -0.019904748684061398,
+  "agree": 13,
+  "sign_p": 0.1670684814453125
+ },
+ {
+  "cell": "Salton #2",
+  "group": "BOTH",
+  "n_traces": 340,
+  "n_st": 13,
+  "site_delta_med": -0.0471012110475479,
+  "agree": 11,
+  "sign_p": 0.0224609375
+ },
+ {
+  "cell": "E Transverse Ranges #5",
+  "group": "PATH_ONLY",
+  "n_traces": 71,
+  "n_st": 12,
+  "site_delta_med": 0.019778335127421522,
+  "agree": 11,
+  "sign_p": 0.00634765625
+ },
+ {
+  "cell": "E Transverse Ranges #5",
+  "group": "SRC_ONLY",
+  "n_traces": 7,
+  "n_st": 0
+ },
+ {
+  "cell": "E Transverse Ranges #5",
+  "group": "BOTH",
+  "n_traces": 61,
+  "n_st": 8,
+  "site_delta_med": 0.07377223575953462,
+  "agree": 7,
+  "sign_p": 0.0703125
+ },
+ {
+  "cell": "St Helens",
+  "group": "PATH_ONLY",
+  "n_traces": 98,
+  "n_st": 7,
+  "site_delta_med": -0.0134376871636589,
+  "agree": 6,
+  "sign_p": 0.125
+ },
+ {
+  "cell": "St Helens",
+  "group": "SRC_ONLY",
+  "n_traces": 106,
+  "n_st": 10,
+  "site_delta_med": -0.01350850746425105,
+  "agree": 5,
+  "sign_p": 1.0
+ },
+ {
+  "cell": "St Helens",
+  "group": "BOTH",
+  "n_traces": 813,
+  "n_st": 8,
+  "site_delta_med": -0.016025846327961273,
+  "agree": 6,
+  "sign_p": 0.2890625
+ },
+ {
+  "cell": "Seattle",
+  "group": "PATH_ONLY",
+  "n_traces": 47,
+  "n_st": 7,
+  "site_delta_med": 0.0316165269187702,
+  "agree": 6,
+  "sign_p": 0.125
+ },
+ {
+  "cell": "Seattle",
+  "group": "SRC_ONLY",
+  "n_traces": 135,
+  "n_st": 10,
+  "site_delta_med": 0.028335723290840678,
+  "agree": 7,
+  "sign_p": 0.34375
+ },
+ {
+  "cell": "Seattle",
+  "group": "BOTH",
+  "n_traces": 23,
+  "n_st": 2,
+  "site_delta_med": 0.052653974730891825,
+  "agree": 2,
+  "sign_p": 0.5
+ }
+]

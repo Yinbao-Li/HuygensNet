@@ -1,0 +1,97 @@
+{
+  "checkpoint": "outputs/stead_c2f_imp_RSP/last.pt",
+  "pool_ms": 200.0,
+  "refine_max": 4.0,
+  "stead_val": {
+    "p": {
+      "n": 4000,
+      "pick_agree": 0.9965,
+      "cnn_creates": 0,
+      "cnn_erases": 14,
+      "n_picks_full": 2965,
+      "shift_ms_abs_quantiles_50_90_99": [
+        90.0,
+        130.0,
+        230.0
+      ],
+      "shift_within_pool": 0.987858347386172,
+      "err_ms_median_full_vs_wave": [
+        20.0,
+        110.0
+      ],
+      "within_100ms_full_vs_wave": [
+        0.8969942586963864,
+        0.4008780817291456
+      ],
+      "max_full_prob_where_physics_below_0.05": 0.046417236328125
+    },
+    "s": {
+      "n": 4000,
+      "pick_agree": 0.9925,
+      "cnn_creates": 0,
+      "cnn_erases": 30,
+      "n_picks_full": 2965,
+      "shift_ms_abs_quantiles_50_90_99": [
+        30.0,
+        100.0,
+        263.6000000000013
+      ],
+      "shift_within_pool": 0.9841483979763912,
+      "err_ms_median_full_vs_wave": [
+        30.0,
+        60.0
+      ],
+      "within_100ms_full_vs_wave": [
+        0.7754480892796753,
+        0.7230300980723706
+      ],
+      "max_full_prob_where_physics_below_0.05": 0.046539306640625
+    }
+  },
+  "ethz_dev": {
+    "p": {
+      "n": 3000,
+      "pick_agree": 0.9823333333333333,
+      "cnn_creates": 0,
+      "cnn_erases": 53,
+      "n_picks_full": 2748,
+      "shift_ms_abs_quantiles_50_90_99": [
+        80.0,
+        130.0,
+        200.0
+      ],
+      "shift_within_pool": 0.992721979621543,
+      "err_ms_median_full_vs_wave": [
+        30.0,
+        110.0
+      ],
+      "within_100ms_full_vs_wave": [
+        0.9039301310043668,
+        0.47161572052401746
+      ],
+      "max_full_prob_where_physics_below_0.05": 0.046356201171875
+    },
+    "s": {
+      "n": 3000,
+      "pick_agree": 0.979,
+      "cnn_creates": 0,
+      "cnn_erases": 63,
+      "n_picks_full": 2882,
+      "shift_ms_abs_quantiles_50_90_99": [
+        40.0,
+        140.0,
+        2824.6000000000186
+      ],
+      "shift_within_pool": 0.9694656488549618,
+      "err_ms_median_full_vs_wave": [
+        40.0,
+        60.0
+      ],
+      "within_100ms_full_vs_wave": [
+        0.8146611341632088,
+        0.7461964038727524
+      ],
+      "max_full_prob_where_physics_below_0.05": 0.04644775390625
+    }
+  }
+}

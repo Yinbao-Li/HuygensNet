@@ -1,0 +1,58 @@
+
+===== d1: 8291 traces; valid per measure: bb_0_8=7971, w1=8147, w2=6807, w3=4977, b2_4=7251, b4_8=8036, b8_16=8158
+
+-- d1 / salton
+   bb_0_8  n=19 med=-0.0354 CI[-0.0410,-0.0191] neg/pos=16/3 p=0.0044
+   w1      n=20 med=+0.0053 CI[-0.0244,+0.0292] neg/pos=9/11 p=0.82
+   w2      n=19 med=-0.0042 CI[-0.0273,+0.0056] neg/pos=12/7 p=0.36
+   w3      n=19 med=+0.0104 CI[+0.0008,+0.0226] neg/pos=4/15 p=0.019
+   b2_4    n=18 med=-0.0339 CI[-0.0443,-0.0131] neg/pos=17/1 p=0.00014
+   b4_8    n=20 med=-0.0328 CI[-0.0432,-0.0213] neg/pos=18/2 p=0.0004
+   b8_16   n=20 med=-0.0245 CI[-0.0409,-0.0065] neg/pos=17/3 p=0.0026
+   T_F d(8-16)-d(2-4): n=18 med=+0.0003 neg/pos=8/10 p=0.81
+   T_L d(W3)-d(W1):    n=19 med=+0.0160 neg/pos=7/12 p=0.36
+   (descriptive) ratio of medians d(8-16)/d(2-4) = 0.72
+   VERDICT: mixed / inconclusive
+
+-- d1 / etr
+   bb_0_8  n=15 med=+0.0366 CI[+0.0070,+0.0570] neg/pos=2/13 p=0.0074
+   w1      n=15 med=+0.0946 CI[+0.0363,+0.1155] neg/pos=2/13 p=0.0074
+   w2      n=14 med=-0.0465 CI[-0.0662,-0.0098] neg/pos=12/2 p=0.013
+   w3      n=12 med=-0.0204 CI[-0.0376,-0.0101] neg/pos=10/2 p=0.039
+   b2_4    n=14 med=+0.0244 CI[+0.0049,+0.0527] neg/pos=3/11 p=0.057
+   b4_8    n=15 med=+0.0171 CI[+0.0079,+0.0574] neg/pos=2/13 p=0.0074
+   b8_16   n=15 med=+0.0216 CI[+0.0083,+0.0463] neg/pos=3/12 p=0.035
+   T_F d(8-16)-d(2-4): n=14 med=+0.0105 neg/pos=6/8 p=0.79
+   T_L d(W3)-d(W1):    n=12 med=-0.1288 neg/pos=10/2 p=0.039
+   (descriptive) ratio of medians d(8-16)/d(2-4) = 0.88
+   VERDICT: (comparator, not classified)
+
+===== d2: 7497 traces; valid per measure: bb_0_8=7383, w1=7441, w2=6829, w3=5201, b2_4=7155, b4_8=7427, b8_16=7429
+
+-- d2 / salton
+   bb_0_8  n=44 med=-0.0130 CI[-0.0273,-0.0080] neg/pos=33/11 p=0.0013
+   w1      n=44 med=+0.0001 CI[-0.0178,+0.0213] neg/pos=22/22 p=1
+   w2      n=44 med=-0.0124 CI[-0.0244,-0.0024] neg/pos=29/15 p=0.049
+   w3      n=44 med=-0.0007 CI[-0.0040,+0.0062] neg/pos=23/21 p=0.88
+   b2_4    n=44 med=-0.0126 CI[-0.0203,-0.0000] neg/pos=29/15 p=0.049
+   b4_8    n=44 med=-0.0137 CI[-0.0257,-0.0047] neg/pos=32/12 p=0.0037
+   b8_16   n=44 med=-0.0152 CI[-0.0177,-0.0062] neg/pos=31/13 p=0.0096
+   T_F d(8-16)-d(2-4): n=44 med=-0.0009 neg/pos=22/22 p=1
+   T_L d(W3)-d(W1):    n=44 med=+0.0032 neg/pos=21/23 p=0.88
+   (descriptive) ratio of medians d(8-16)/d(2-4) = 1.20
+   VERDICT: mixed / inconclusive
+
+-- d2 / etr
+   bb_0_8  n=15 med=+0.0406 CI[+0.0263,+0.0574] neg/pos=1/14 p=0.00098
+   w1      n=15 med=+0.0723 CI[+0.0034,+0.1204] neg/pos=3/12 p=0.035
+   w2      n=15 med=-0.0028 CI[-0.0451,+0.0101] neg/pos=8/7 p=1
+   w3      n=12 med=-0.0219 CI[-0.0381,-0.0063] neg/pos=11/1 p=0.0063
+   b2_4    n=15 med=+0.0328 CI[+0.0077,+0.0445] neg/pos=3/12 p=0.035
+   b4_8    n=15 med=+0.0667 CI[+0.0388,+0.0770] neg/pos=3/12 p=0.035
+   b8_16   n=15 med=+0.0568 CI[+0.0347,+0.0763] neg/pos=1/14 p=0.00098
+   T_F d(8-16)-d(2-4): n=15 med=+0.0071 neg/pos=5/10 p=0.3
+   T_L d(W3)-d(W1):    n=12 med=-0.1154 neg/pos=10/2 p=0.039
+   (descriptive) ratio of medians d(8-16)/d(2-4) = 1.73
+   VERDICT: (comparator, not classified)
+
+===== FINAL (pre-registered): mixed / inconclusive

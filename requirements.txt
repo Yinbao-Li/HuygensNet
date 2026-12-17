@@ -1,0 +1,13 @@
+# Tested with Python 3.8 and torch 2.4.1 (CPU wheels are fine for the quick start and all figures)
+torch>=2.0
+numpy>=1.24
+scipy>=1.10
+pandas>=2.0
+matplotlib>=3.7
+h5py>=3.8
+pillow>=9.0
+tqdm
+# baselines, cross-domain tests and FDSN downloads
+seisbench>=0.4
+obspy>=1.4
+scikit-learn>=1.3
